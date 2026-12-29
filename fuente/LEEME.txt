@@ -1,0 +1,32 @@
+UN MILLÓN DE CHICLES 3D  v0.5  (Godot 4.4.1)
+
+Abrir: Godot 4.4 o superior > Importar > project.godot > F5.
+Controles: WASD andar, clic arrancar, E tienda, 1-8 herramientas, R radio, B construir, F hablar y jugar, V verte por fuera, Mayús correr, Espacio saltar, Esc pausa.
+
+data.gd    precios, herramientas, mejoras, zonas, colores y diálogos. Empieza por aquí.
+g.gd       estado, economía y guardado.
+field.gd   la alfombra de chicle (unos 100.000 pegotes en seis zonas en MultiMesh) y la mancha del suelo.
+player.gd  tú: cámara, movimiento y uso de herramientas.
+tools.gd   modelos de las herramientas.   chars.gd  personajes, robots y máquina.
+city.gd    barrio, luz, árboles, mar y torre.   bots.gd  robots.
+factory.gd piezas de la fábrica, recorrido del chicle, averías, carrito, mecánico y torretas.
+build.gd   modo construcción (B): colocar, mejorar, vender, guardar.
+story.gd   misiones y pedidos. Los diálogos y los dos finales están en data.gd.
+games.gd   minijuegos.   secrets.gd  rarezas escondidas.
+radios.json  directorio del buscador de emisoras.
+enemies.gd chicles malos, escupitajos y jefes.
+radio.gd   radio en directo (MP3). La lista de emisoras está arriba del todo.   ui.gd  interfaz.
+auto.gd    bot que se pasa el juego solo: godot --headless --fixed-fps 60 --path . -- --auto
+
+Para cambiar un modelo por uno tuyo de Blender o Maya: exporta a .glb, mételo en el proyecto
+e instáncialo en Tools.make() o Chars. Respeta el nodo "tip", que es por donde entra el chicle.
+
+Assets
+Edificios, coches y mobiliario: KayKit City Builder Bits, de Kay Lousberg. CC0.
+Iconos: Fluent Emoji de Microsoft. MIT.   Fuentes: Lilita One y Nunito. OFL.
+Herramientas, personajes, robots, máquina, torre, shaders, sonidos y música: hechos para este juego.
+
+Lista de emisoras: proyecto TDTChannels (github.com/LaQuay/TDTChannels), licencia Apache 2.0.
+En el navegador la radio suena dentro del juego si la web lo permite; si no, se abre en otra pestaña.
+Radio: las emisoras son de sus dueños y se escuchan en directo desde sus servidores. Para jugar tú, bien;
+si algún día publicas el juego, pide permiso a cada una o quita la lista.

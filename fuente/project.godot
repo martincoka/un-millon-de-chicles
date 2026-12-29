@@ -1,0 +1,32 @@
+config_version=5
+[application]
+config/name="Un millón de chicles"
+config/version="0.6.0"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.4", "Forward Plus")
+config/icon="res://icons/bubble-tea.png"
+boot_splash/bg_color=Color(1, 0.37, 0.63, 1)
+boot_splash/show_image=false
+[autoload]
+G="*res://g.gd"
+Sfx="*res://sfx.gd"
+Radio="*res://radio.gd"
+Net="*res://net.gd"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/mode=2
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+[input_devices]
+pointing/emulate_mouse_from_touch=true
+[rendering]
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=false
+anti_aliasing/quality/msaa_3d=2
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+environment/ssao/quality=2
+environment/ssil/quality=1
