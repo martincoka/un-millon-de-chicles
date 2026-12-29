@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Un millón de chicles</title>
+<meta name="claude:search" content="Un millón de chicles es un juego incremental en 3D y primera persona, en español. Arrancas chicles pegados al suelo de un barrio, los vendes en una máquina, compras herramientas, montas una fábrica con cintas y grúas, te defiendes de chicles malos, juegas a minijuegos y descubres quién compra el chicle, y dejas limpias seis zonas, del patio del insti a la playa. Colores vivos, trama con un conserje y partida guardada en el navegador.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#ff5fa2"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
+<style>
+html,body{margin:0;height:100%;background:#ff5fa2;overflow:hidden;touch-action:none}
+canvas{display:block;outline:none;width:100%;height:100%}
+#carga{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:#ff5fa2;color:#fff;font:800 18px/1.4 "Trebuchet MS",system-ui,sans-serif;text-align:center;padding:24px}
+#carga h1{font-size:clamp(34px,8vw,60px);line-height:1;margin:0;color:#fff;text-shadow:0 4px 0 #3b1736}
+#barra{width:min(380px,76vw);height:22px;border:4px solid #3b1736;border-radius:14px;background:#fff3e6;overflow:hidden}
+#barra i{display:block;height:100%;width:0;background:#ffd23f}
+#msg{margin:0;color:#3b1736}
+#radio a{display:inline-block;font:800 19px "Trebuchet MS",system-ui,sans-serif;color:#3b1736;border:3px solid #3b1736;border-radius:14px;padding:12px 22px;margin:6px 8px 0 0;background:#ffd23f;text-decoration:none}
+#pasar,#radio,#traer,#coop{position:fixed;inset:0;display:none;place-items:center;background:#3b1736cc;font:700 17px/1.45 "Trebuchet MS",system-ui,sans-serif;color:#3b1736;touch-action:auto}
+#pasar div,#radio div,#traer div,#coop>div{background:#fff3e6;border:4px solid #3b1736;border-radius:20px;padding:22px;width:min(520px,88vw)}
+#pasar h2,#radio h2,#traer h2,#coop h2{margin:0 0 8px;font-size:24px}#pasar ol{margin:0 0 14px;padding-left:22px}
+#pasar textarea,#traer textarea{width:100%;height:90px;box-sizing:border-box;border:3px solid #3b1736;border-radius:12px;font:13px monospace;padding:8px;resize:none}
+#pasar button,#radio button,#traer button,#coop button{font:800 18px "Trebuchet MS",system-ui,sans-serif;color:#3b1736;border:3px solid #3b1736;border-radius:14px;padding:11px 22px;margin:12px 8px 0 0;background:#ffd23f;cursor:pointer}#pasar button+button,#traer button+button,#coop button.gris{background:#eadfdb}
+#coop>div{max-height:88vh;overflow:auto;box-sizing:border-box}#coop p{margin:0 0 10px}#coop label{display:block;margin:8px 0 4px}
+#coop input{font:800 20px "Trebuchet MS",system-ui,sans-serif;color:#3b1736;border:3px solid #3b1736;border-radius:12px;padding:9px 12px;width:170px;box-sizing:border-box;background:#fff}
+#coop .fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#coop .fila button{margin:0}
+#coop b.cod{font-size:40px;letter-spacing:6px;color:#c22a78}#cest{min-height:1.45em;font-size:15px}
+#gira{position:fixed;inset:0;display:none;place-content:center;text-align:center;background:#ff5fa2;color:#fff;font:800 26px/1.3 "Trebuchet MS",system-ui,sans-serif;padding:24px;text-shadow:0 3px 0 #3b1736;z-index:9}
+@media (pointer:coarse) and (orientation:portrait){#gira{display:grid}}
+</style></head><body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="carga"><h1>Un millón de chicles</h1><div id="barra"><i></i></div><p id="msg">Mascando… 0 %</p></div>
+<div id="radio"><div><h2 id="rnom"></h2><p style="margin:0 0 12px">Esta emisora no se deja poner aquí. Prueba otra, o ábrela aparte. Si estás jugando dentro de Claude, juega en la web del juego: ahí la radio suena sin salir.</p><a id="rlink" target="_blank" rel="noopener noreferrer">Abrir la emisora</a><button id="rcerrar" style="background:#eadfdb">Volver al juego</button></div></div>
+<div id="traer"><div><h2>Traer tu partida</h2><p style="margin:0 0 12px">Pega aquí el código (Ctrl+V). Sustituye la partida que tengas ahora.</p><textarea id="pegado" aria-label="Código de la partida"></textarea><button id="cargar">Cargar</button><button id="nada">Cancelar</button></div></div>
+<div id="gira">Gira el móvil<br>Se juega en horizontal</div>
+<div id="coop"><div><h2>Jugar con colegas</h2>
+<div id="c0"><label for="cnom">Tu nombre</label><input id="cnom" maxlength="14" autocomplete="off">
+<p style="margin-top:12px">Crea una sala con tu partida y pasa el código. Hasta 4 jugadores.</p><button id="ccrea" style="margin-top:0">Crear sala</button>
+<p style="margin-top:14px">O entra en la de otro. Tu partida se queda guardada aparte.</p><div class="fila"><input id="ccod" maxlength="5" placeholder="CÓDIGO" autocapitalize="characters" autocomplete="off" aria-label="Código de la sala"><button id="centra">Entrar</button></div></div>
+<div id="c1" style="display:none"><p>El código de la sala:</p><b class="cod" id="cver"></b><p id="cexp"></p><div class="fila"><button id="cenl">Copiar enlace</button><button id="csal" class="gris">Salir de la sala</button></div></div>
+<p id="cest" role="status"></p><button id="cx" class="gris" style="margin-top:0">Volver al juego</button></div></div>
+<div id="pasar"><div><h2>Sacar tu partida</h2><ol><li>Pulsa Copiar.</li><li>Abre el otro juego en este mismo ordenador.</li><li>En su menú, pulsa «Traer partida» y pégala.</li></ol><textarea id="codigo" readonly aria-label="Código de la partida"></textarea><button id="copiar">Copiar</button><button id="cerrar">Cerrar</button></div></div>
+<script src="index.js"></script>
+<script src="peerjs.min.js"></script>
+<script src="coop.js"></script>
+<script>
+{
+// Radio: primero intenta sonar en la propia página; si el sitio lo bloquea, ofrece otra pestaña
+const pan=document.getElementById('radio'), enl=document.getElementById('rlink'); let au=null, est='', nom='', dir='';
+const fuera=()=>{ if(est==='pestana'||!dir) return; est='pestana'; if(au){au.pause();au=null;} document.getElementById('rnom').textContent=nom; enl.href=dir; enl.textContent='Abrirla en otra pestaña'; pan.style.display='grid'; };
+document.addEventListener('securitypolicyviolation',e=>{ if(au&&/media|default/.test(e.effectiveDirective||e.violatedDirective)) fuera(); });
+window.radioStop=()=>{ dir=''; est=''; if(au){const a=au;au=null;a.pause();a.removeAttribute('src');a.load();} };
+window.radioPlay=(u,n,v)=>{ window.radioStop(); dir=u; nom=n||'la emisora'; est='cargando'; const a=au=new Audio(); a.volume=v; a.preload='none';
+  a.onplaying=()=>{ if(au===a) est='suena'; }; a.onerror=()=>{ if(au===a) fuera(); };
+  a.src=location.protocol==='https:'?u.replace(/^http:/,'https:'):u; a.play().catch(()=>{ if(au===a) fuera(); });
+  setTimeout(()=>{ if(au===a&&est==='cargando') fuera(); },12000); };
+window.radioVol=v=>{ if(au) au.volume=Math.max(0,Math.min(1,v)); };
+window.radioState=()=>est;
+const cierra=()=>{ pan.style.display='none'; document.getElementById('canvas').focus(); };
+document.getElementById('rcerrar').onclick=cierra; enl.onclick=()=>setTimeout(cierra,300);
+}
+{
+const caja=document.getElementById('pasar'), cod=document.getElementById('codigo'), cop=document.getElementById('copiar');
+const tra=document.getElementById('traer'), peg=document.getElementById('pegado'); let resp='';
+window.traerPartida=()=>{resp='';peg.value='';tra.style.display='grid';peg.focus();};
+window.partidaTraida=()=>{const r=resp;resp='';return r;};
+const deja=r=>{resp=r;tra.style.display='none';document.getElementById('canvas').focus();};
+document.getElementById('cargar').onclick=()=>{if(peg.value.trim())deja(peg.value.trim());};document.getElementById('nada').onclick=()=>deja('cancelar');
+for(const t of ['keydown','keyup','keypress','paste'])peg.addEventListener(t,e=>e.stopPropagation());
+window.pasarPartida=c=>{cod.value=c;cop.textContent='Copiar';caja.style.display='grid';};
+cop.onclick=async()=>{cod.select();let ok=false;try{await navigator.clipboard.writeText(cod.value);ok=true;}catch(e){try{ok=document.execCommand('copy');}catch(_){}}
+  cop.textContent=ok?'¡Copiada!':'Selecciónalo y pulsa Ctrl+C';};
+document.getElementById('cerrar').onclick=()=>{caja.style.display='none';document.getElementById('canvas').focus();};
+}
+{
+const MOTOR=['motor0.bin', 'motor1.bin', 'motor2.bin'], JUEGO=['juego0.bin', 'juego1.bin'], TOTAL=13478331, TAM_MOTOR=43699190, TAM_JUEGO=4418048;
+const real=window.fetch.bind(window), $=s=>document.querySelector(s); let hecho=0;
+const fallo=e=>{console.error(e);$('#msg').textContent='No arranca en este navegador: '+(e&&e.message||e);};
+async function baja(u){
+  const r=await real(u); if(!r.ok) throw new Error('no se pudo bajar '+u);
+  const lee=r.body.getReader(), trozos=[];
+  for(;;){const {done,value}=await lee.read(); if(done) break; trozos.push(value); hecho+=value.length;
+    const p=Math.min(100,Math.round(hecho/TOTAL*100)); $('#barra i').style.width=p+'%'; $('#msg').textContent='Mascando… '+p+' %';}
+  return new Blob(trozos);
+}
+// Motor y juego van comprimidos y en trozos: aquí se pegan y se descomprimen antes de dárselos a Godot
+const junta=async p=>new Blob(await Promise.all(p.map(baja))).stream().pipeThrough(new DecompressionStream('gzip'));
+window.fetch=async(u,o)=>{
+  const s=String(u&&u.url||u);
+  if(s.endsWith('index.wasm')) return new Response(await junta(MOTOR),{headers:{'Content-Type':'application/wasm'}});
+  if(s.endsWith('juego.pck')) return new Response(await junta(JUEGO));
+  return real(u,o);
+};
+new Engine({args:[],canvasResizePolicy:2,executable:'index',mainPack:'juego.pck',experimentalVK:false,focusCanvas:true,gdextensionLibs:[],ensureCrossOriginIsolationHeaders:false,serviceWorker:'',fileSizes:{'juego.pck':TAM_JUEGO,'index.wasm':TAM_MOTOR}})
+  .startGame().then(()=>$('#carga').remove()).catch(fallo);
+}
+</script></body></html>
